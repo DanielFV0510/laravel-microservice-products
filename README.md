@@ -12,7 +12,7 @@
 
 ## 🛠 Instalación
 ```bash
-git clone https://github.com/tu-usuario/laravel-microservice-products.git
+git clone https://github.com/DanielFV0510/laravel-microservice-products
 cd laravel-microservice-products
 cp .env.example .env
 docker-compose up -d --build
