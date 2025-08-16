@@ -16,5 +16,8 @@ git clone https://github.com/DanielFV0510/laravel-microservice-products
 cd laravel-microservice-products
 cp .env.example .env
 docker-compose up -d --build
-docker exec -it laravel_app composer install
-docker exec -it laravel_app php artisan key:generate
+docker exec -it ms_laravel_app composer install
+docker exec -it ms_laravel_app php artisan key:generate
+docker exec -it ms_laravel_app php artisan migrate
+docker exec -it ms_laravel_app chmod -R 775 storage bootstrap/cache
+docker exec -it ms_laravel_app chown -R www-data:www-data storage bootstrap/cache
