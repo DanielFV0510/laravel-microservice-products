@@ -45,4 +45,17 @@ class ProductController extends Controller
         $product->delete();
         return response()->noContent();
     }
+    public function decrementStock(Request $request, Product $product)
+    {
+        $data = $request->validate([
+            'quantity' => 'required|integer|min:1',
+        ]);
+
+        if ($product->stock < $data['quantity']) {
+            return response()->json(['message' => 'Insufficient stock'], 422);
+        }
+
+        $product->decrement('stock', $data['quantity']);
+        return $product->fresh();
+    }
 }

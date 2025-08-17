@@ -9,3 +9,4 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::apiResource('products', ProductController::class);
+Route::patch('products/{product}/decrement', [ProductController::class, 'decrementStock']);
