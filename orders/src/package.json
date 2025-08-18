@@ -1,0 +1,24 @@
+{
+  "name": "orders-service",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node index.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.config.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "express": "^4.18.2",
+    "joi": "^18.0.0",
+    "kafkajs": "^2.2.4",
+    "mysql2": "^3.14.3",
+    "sequelize": "^6.37.7",
+    "sequelize-cli": "^6.6.3"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "sqlite3": "^5.1.7",
+    "supertest": "^7.1.4"
+  }
+}
