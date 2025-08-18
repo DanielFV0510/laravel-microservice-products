@@ -40,6 +40,7 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        working-directory: ./orders/src
 
       - name: Wait for MySQL
         run: sleep 15
