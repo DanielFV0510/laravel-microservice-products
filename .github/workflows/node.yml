@@ -54,3 +54,5 @@ jobs:
           DB_NAME: orders_test
           DB_PORT: 3306
         run: npm test
+        working-directory: ./orders/src
+
