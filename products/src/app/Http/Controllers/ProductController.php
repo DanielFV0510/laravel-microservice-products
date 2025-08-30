@@ -58,4 +58,15 @@ class ProductController extends Controller
         $product->decrement('stock', $data['quantity']);
         return $product->fresh();
     }
+    public function updateStock(Request $request, Product $product)
+    {
+        $data = $request->validate([
+            'stock' => 'required|integer'
+        ]);
+
+        $product->stock += $data['stock'];
+        $product->save();
+
+        return $product;
+    }
 }
