@@ -18,7 +18,7 @@ export class EventRouter {
       
       console.log(`📥 Evento recibido de [${topic}]`, event);
 
-      switch (event.event) {
+      switch (event.type) {
         case INCOMING_EVENTS.STOCK_RESERVED:
             console.log(`✅ Pedido ${event.payload.order_id} confirmado`);
             await updateOrderStatusDb(event.payload.order_id, "confirmed");
