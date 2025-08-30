@@ -141,7 +141,7 @@ Content-Type: application/json
 {
   "id": 1,
   "product": "Laptop",
-  "qty": 2
+  "quantity": 2
 }
 ```
 📤 Publica evento en Kafka → `orders` topic
@@ -180,15 +180,16 @@ DELETE /api/v1/orders/:id
 Ejemplo de mensaje:
 ```json
 {
-  "id": 1,
-  "product": "Laptop",
-  "qty": 2
+  "productId": 2,
+  "product": "Teclado",
+  "quantity": 2,
+  "status": "PENDING"
 }
 ```
 
 ---
 
-## 🧪 Pruebas (pendiente)
+## 🧪 Pruebas
 - [ ] Unit tests con **Jest + Supertest**
 - [ ] Mock de Kafka producer
 - [ ] Tests de integración para CRUD
@@ -196,6 +197,4 @@ Ejemplo de mensaje:
 ---
 
 ## 🔜 Próximos pasos
-- [ ] Persistencia en **MySQL**
-- [ ] CI/CD con GitHub Actions
 - [ ] Integración con otros microservicios

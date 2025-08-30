@@ -34,11 +34,30 @@ services:
       - DB_USER=orders
       - DB_PASSWORD=secret
       - DB_NAME=orders
+      - PRODUCTS_API_URL=http://laravel_web/api
     depends_on:
       - kafka
     networks:
       - laravel
 
+  inventory:
+    build:
+      context: ./inventory/src
+      dockerfile: Dockerfile
+    container_name: inventory_service
+    ports:
+      - "4001:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - SERVICE_NAME='inventory-service'
+      - KAFKA_BROKERS=kafka:9092
+      - KAFKA_GROUP=inventory-group
+    depends_on:
+      - kafka
+    networks:
+      - laravel
+    restart: unless-stopped
   webserver:
     image: nginx:stable-alpine
     container_name: laravel_web
