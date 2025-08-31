@@ -1,14 +1,28 @@
 import { describe, test, expect, beforeAll, beforeEach, afterEach, afterAll, jest } from '@jest/globals';
 import request from "supertest";
-import { createServer } from "../server.js";
+import { ServerBootstrap } from "../core/bootstrap/server.bootstrap.js";
 
 process.env.NODE_ENV = 'test';
+
+jest.unstable_mockModule("../core/services/kafka.service.js", () => ({
+  KafkaService: {
+    getInstance: () => ({
+      sendMessage: jest.fn().mockResolvedValue(true)
+    })
+  }
+}));
 
 let app;
 let db;
 
 beforeAll(async () => {
-  app = createServer();
+  // Inicializar ServerBootstrap para tests
+  const serverBootstrap = ServerBootstrap.getInstance();
+  app = serverBootstrap.initializeApp();
+  
+  // Registrar las rutas (igual que en index.js)
+  const ordersRoutes = (await import("../routes/orders.routes.js")).default;
+  app.use("/api/v1/orders", ordersRoutes);
 
   const dbModule = await import("../db/models/index.js");
   db = dbModule.default;
@@ -21,6 +35,10 @@ afterAll(async () => {
   if (db && db.sequelize) {
     await db.sequelize.close();
   }
+  
+  const serverBootstrap = ServerBootstrap.getInstance();
+  await serverBootstrap.stop().catch(() => {}); // Ignore error if not started
+  ServerBootstrap.instance = null;
 });
 
 describe("Orders API - Integration Tests", () => {
