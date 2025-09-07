@@ -28,27 +28,27 @@ async function start() {
       "inventory-service-group"
     );
 
-    // Inicializar Kafka (crea topics y conecta producer)
+    // Init Kafka (create topics and connect producer)
     await kafkaService.initialize();
 
-    // Iniciar servidor
+    // Start server
     await serverBootstrap.start(PORT, async () => {
-      // Conectar consumer después de que el servidor esté listo
+      // Connect consumer after server is ready
       await kafkaService.connectConsumer();
 
       console.log(`🚀 Inventory service running on port ${PORT}`);
     });
 
-    // Manejo de señales para un cierre limpio
+    // Handle signals for graceful shutdown
     process.on("SIGINT", async () => {
-      console.log("\n📴 Cerrando servicio...");
+      console.log("\n📴 Shutting down service...");
       await kafkaService.shutdown();
       await serverBootstrap.stop();
       process.exit(0);
     });
 
     process.on("SIGTERM", async () => {
-      console.log("\n📴 Cerrando servicio...");
+      console.log("\n📴 Shutting down service...");
       await kafkaService.shutdown();
       await serverBootstrap.stop();
       process.exit(0);

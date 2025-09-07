@@ -115,10 +115,8 @@ export class KafkaService {
 
   async handleMessage({ topic, partition, message }) {
     try {
-      // 🔧 INFRAESTRUCTURA: Solo parsear el mensaje
       const event = JSON.parse(message.value.toString());
       
-      // 🏢 NEGOCIO: Delegar el procesamiento al EventRouter
       await EventRouter.routeEvent(event, { topic, partition });
       
     } catch (error) {

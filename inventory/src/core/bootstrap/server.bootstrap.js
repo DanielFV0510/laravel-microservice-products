@@ -17,7 +17,7 @@ export class ServerBootstrap {
 
   /**
    * Inicializa y configura la aplicación Express
-   * @returns {express.Application} La aplicación Express configurada
+   * @returns {express.Application}
    */
   initializeApp() {
     if (this.app) {
@@ -46,7 +46,7 @@ export class ServerBootstrap {
       });
     });
 
-    // Middleware de manejo de errores
+    // Control errors middleware
     this.app.use((err, req, res, next) => {
       console.error(`❌ Error en ${req.method} ${req.path}:`, err);
       res.status(500).json({
@@ -67,7 +67,7 @@ export class ServerBootstrap {
    */
   async start(port = 4000, callback) {
     if (this.server) {
-      console.log(`ℹ️ Servidor ya está ejecutándose en puerto ${port}`);
+      console.log(`ℹ️ Server online on port ${port}`);
       return this.server;
     }
 
@@ -96,12 +96,12 @@ export class ServerBootstrap {
   }
 
   /**
-   * Detiene el servidor de forma limpia
+   * Stops the server gracefully
    * @returns {Promise<void>}
    */
   async stop() {
     if (!this.server) {
-      console.log("ℹ️ El servidor no está ejecutándose");
+      console.log("ℹ️ Server not running");
       return;
     }
 
@@ -115,7 +115,7 @@ export class ServerBootstrap {
   }
 
   /**
-   * Obtiene la aplicación Express (debe estar inicializada)
+   * Gets the Express application (must be initialized)
    * @returns {express.Application}
    */
   getApp() {
@@ -126,12 +126,12 @@ export class ServerBootstrap {
   }
 
   /**
-   * Obtiene el servidor HTTP (debe estar iniciado)
+   * Gets the HTTP server (must be started)
    * @returns {Server}
    */
   getServer() {
     if (!this.server) {
-      throw new Error("Servidor no iniciado. Llama a start() primero.");
+      throw new Error("Server not started. Call start() first.");
     }
     return this.server;
   }

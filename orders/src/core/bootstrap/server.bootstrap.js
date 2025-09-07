@@ -16,8 +16,8 @@ export class ServerBootstrap {
   }
 
   /**
-   * Inicializa y configura la aplicación Express
-   * @returns {express.Application} La aplicación Express configurada
+   * Initializes and configures the Express application
+   * @returns {express.Application} The configured Express application
    */
   initializeApp() {
     if (this.app) {
@@ -46,7 +46,7 @@ export class ServerBootstrap {
       });
     });
 
-    // Middleware de manejo de errores
+    // Error handling middleware
     this.app.use((err, req, res, next) => {
       console.error(`❌ Error en ${req.method} ${req.path}:`, err);
       res.status(500).json({
@@ -96,12 +96,12 @@ export class ServerBootstrap {
   }
 
   /**
-   * Detiene el servidor de forma limpia
+   * Stops the server gracefully
    * @returns {Promise<void>}
    */
   async stop() {
     if (!this.server) {
-      console.log("ℹ️ El servidor no está ejecutándose");
+      console.log("ℹ️ Server not running");
       return;
     }
 
@@ -115,23 +115,23 @@ export class ServerBootstrap {
   }
 
   /**
-   * Obtiene la aplicación Express (debe estar inicializada)
+   * Gets the Express application (must be initialized)
    * @returns {express.Application}
    */
   getApp() {
     if (!this.app) {
-      throw new Error("Aplicación no inicializada. Llama a initializeApp() primero.");
+      throw new Error("Application not initialized. Call initializeApp() first.");
     }
     return this.app;
   }
 
   /**
-   * Obtiene el servidor HTTP (debe estar iniciado)
+   * Gets the HTTP server (must be started)
    * @returns {Server}
    */
   getServer() {
     if (!this.server) {
-      throw new Error("Servidor no iniciado. Llama a start() primero.");
+      throw new Error("Server not started. Call start() first.");
     }
     return this.server;
   }
