@@ -103,7 +103,7 @@ services:
     networks:
       - laravel
   kafka:
-    image: bitnami/kafka:3.7
+    image: soldevelo/kafka:3.7
     container_name: kafka
     restart: unless-stopped
     ports:
